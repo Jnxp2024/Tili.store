@@ -1,4 +1,4 @@
-# Tili Store — store.tili.ae
+# TiLiMall — tilimall.com
 
 Online store for Tili Star Trading's own range (Küche Dubai Chocolate, Alien's Sour, Takis, Warheads and more).
 Cash on delivery, delivered within one day across the UAE.

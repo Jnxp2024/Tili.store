@@ -1,4 +1,4 @@
-// Tili Store — Cloudflare Worker.
+// TiLiMall — Cloudflare Worker.
 // Serves the site (static assets) and the API under /api/*.
 // Bindings (wrangler.jsonc): ASSETS (the site), DB (D1 "tili-store").
 // Secrets (Worker → Settings → Variables and Secrets): ADMIN_USER, ADMIN_PASSWORD.
@@ -167,6 +167,7 @@ const SCHEMA = ["CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY AU
 let READY = null;
 const ensure = env => READY || (READY = env.DB.batch(SCHEMA.map(q => env.DB.prepare(q))).catch(e => { READY = null; throw e; }));
 
+const MALL_ALIASES = new Set(["tilimall.ae", "tilimall.app", "tilimall.shop", "tilimall.store"]);
 const BRAND_SITES = {
   "kuche.ae": "/kuche",
   "aliensour.ae": "/aliens-sour",
@@ -205,6 +206,11 @@ export default {
       } catch (e) {
         return bad("Something went wrong. Try again.", 500);
       }
+    }
+    // The other TiLiMall domains all lead to tilimall.com.
+    const bare = url.hostname.toLowerCase().replace(/^www\./, "");
+    if (MALL_ALIASES.has(bare) || url.hostname.toLowerCase() === "www.tilimall.com") {
+      return Response.redirect("https://tilimall.com" + path + url.search, 301);
     }
     // Brand sites: kuche.ae and the Alien's Sour domain are served from folders in this same project.
     const host = url.hostname.toLowerCase().replace(/^www\./, "");

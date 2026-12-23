@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://store.tili.ae/sitemap.xml
+Sitemap: https://tilimall.com/sitemap.xml

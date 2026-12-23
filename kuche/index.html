@@ -154,7 +154,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);padding
       <a href="#story">Our story</a>
       <a href="#trade">For stores</a>
     </nav>
-    <a class="btn gold" href="https://store.tili.ae/#b-K%C3%BCche">Order online</a>
+    <a class="btn gold" href="https://tilimall.com/#b-K%C3%BCche">Order online</a>
     <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -204,7 +204,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);padding
   <div class="wrap">
     <div class="sh reveal">
       <div><div class="eyebrow">Shop Küche</div><h2>The full range.</h2></div>
-      <p>Tap any product to order it on the Tili Store. Delivered within one day, cash on delivery.</p>
+      <p>Tap any product to order it on the TiLiMall. Delivered within one day, cash on delivery.</p>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filter products">
       <button class="chip" data-f="all" aria-pressed="true">All</button>
@@ -215,7 +215,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);padding
       <button class="chip" data-f="snacks" aria-pressed="false">Nuts & Snacks</button>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="more"><a class="btn dark" href="https://store.tili.ae/#b-K%C3%BCche">See everything on Tili Store</a></div>
+    <div class="more"><a class="btn dark" href="https://tilimall.com/#b-K%C3%BCche">See everything on TiLiMall</a></div>
   </div>
 </section>
 
@@ -274,14 +274,14 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);padding
       <div class="logo" style="margin-bottom:16px">K<span>Ü</span>CHE</div>
       <p style="max-width:340px">Dubai chocolate and premium snacks. A Tili Star Trading brand.</p>
     </div>
-    <div><h4>Shop</h4><a href="#shop">All products</a><a href="https://store.tili.ae/">Tili Store</a><a href="https://store.tili.ae/#delivery">Delivery</a></div>
+    <div><h4>Shop</h4><a href="#shop">All products</a><a href="https://tilimall.com/">TiLiMall</a><a href="https://tilimall.com/#delivery">Delivery</a></div>
     <div><h4>Contact</h4><a href="mailto:sales@tili.ae">sales@tili.ae</a><a href="https://tili.ae">tili.ae</a></div>
     <div class="base"><span>© <span id="yr"></span> Tili Star Trading L.L.C · United Arab Emirates</span><span>Cash on delivery · Delivered within one day</span></div>
   </div>
 </footer>
 
 <script>
-const STORE="https://store.tili.ae/";
+const STORE="https://tilimall.com/";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $("#yr").textContent=new Date().getFullYear();
 const hdr=$("#hdr");const onS=()=>hdr.classList.toggle("solid",scrollY>30);addEventListener("scroll",onS,{passive:true});onS();
@@ -313,7 +313,7 @@ $$(".col[data-f]").forEach(c=>c.addEventListener("click",()=>setF(c.dataset.f)))
     const wf=ALL.find(p=>kind(p)==="wafer"),pp=ALL.find(p=>/4-pack/.test(p.name))||ALL.find(p=>kind(p)==="kids");
     if(wf)$("#wfImg").src="/"+wf.img;if(pp)$("#ppImg").src="/"+pp.img;
     draw();
-  }catch(e){$("#grid").innerHTML='<p>Products could not load. <a href="'+STORE+'" style="text-decoration:underline">Shop on Tili Store</a>.</p>'}
+  }catch(e){$("#grid").innerHTML='<p>Products could not load. <a href="'+STORE+'" style="text-decoration:underline">Shop on TiLiMall</a>.</p>'}
 })();
 </script>
 </body>

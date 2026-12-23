@@ -152,7 +152,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;
       <a href="#packs">Gift packs</a>
       <a href="#trade">For stores</a>
     </nav>
-    <a class="btn dark" href="https://store.tili.ae/#b-Alien's%20Sour">Order online</a>
+    <a class="btn dark" href="https://tilimall.com/#b-Alien's%20Sour">Order online</a>
     <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -166,7 +166,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;
       <p>Gummies, jelly sticks, sour gels, lollipops and popping candy in two big flavours: strawberry and blueberry.</p>
       <div class="cta">
         <a class="btn green" href="#range">Explore the range</a>
-        <a class="btn ghost" href="https://store.tili.ae/#b-Alien's%20Sour">Order on Tili Store</a>
+        <a class="btn ghost" href="https://tilimall.com/#b-Alien's%20Sour">Order on TiLiMall</a>
       </div>
     </div>
     <div class="stage" id="stage" aria-hidden="true"><div class="ring"></div></div>
@@ -198,7 +198,7 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;
   <div class="wrap">
     <div class="sh reveal">
       <div><div class="eyebrow">The range</div><h2>Every way to get sour.</h2></div>
-      <p>Tap a product to order it on the Tili Store. Delivered within one day, cash on delivery.</p>
+      <p>Tap a product to order it on the TiLiMall. Delivered within one day, cash on delivery.</p>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filter products">
       <button class="chip" data-f="all" aria-pressed="true">All</button>
@@ -242,14 +242,14 @@ footer .base{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;
 <footer>
   <div class="wrap">
     <div><a href="#top" class="logo" style="margin-bottom:14px"><i>A</i>Alien's Sour</a><p style="max-width:320px">Seriously sour candy. A Tili Star Trading brand.</p></div>
-    <div><h4>Shop</h4><a href="#range">The range</a><a href="https://store.tili.ae/">Tili Store</a><a href="https://store.tili.ae/#delivery">Delivery</a></div>
+    <div><h4>Shop</h4><a href="#range">The range</a><a href="https://tilimall.com/">TiLiMall</a><a href="https://tilimall.com/#delivery">Delivery</a></div>
     <div><h4>Contact</h4><a href="mailto:sales@tili.ae">sales@tili.ae</a><a href="https://tili.ae">tili.ae</a></div>
     <div class="base"><span>© <span id="yr"></span> Tili Star Trading L.L.C · United Arab Emirates</span><span>Cash on delivery · Delivered within one day</span></div>
   </div>
 </footer>
 
 <script>
-const STORE="https://store.tili.ae/";
+const STORE="https://tilimall.com/";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $("#yr").textContent=new Date().getFullYear();
 const hdr=$("#hdr");const onS=()=>hdr.classList.toggle("solid",scrollY>10);addEventListener("scroll",onS,{passive:true});onS();
@@ -287,7 +287,7 @@ $$(".fl[data-fl]").forEach(c=>c.addEventListener("click",()=>setF(c.dataset.fl))
     $("#imB").innerHTML=pick(B,[/Jelly/,/Space Gummy/,/Rocks/]).map(p=>`<img src="/${p.img}" alt="">`).join("");
     $("#pk").innerHTML=ALL.filter(p=>/promo/i.test(p.name)).map(p=>`<a href="${STORE}#p-${p.id}" target="_blank" rel="noopener"><img src="/${p.img}" alt="${esc(p.name)}" loading="lazy"><b>${esc(p.name)}</b><span>${esc(p.size)} · AED ${p.price.toFixed(2)}</span></a>`).join("");
     draw();
-  }catch(e){$("#grid").innerHTML='<p>Products could not load. <a href="'+STORE+'" style="text-decoration:underline">Shop on Tili Store</a>.</p>'}
+  }catch(e){$("#grid").innerHTML='<p>Products could not load. <a href="'+STORE+'" style="text-decoration:underline">Shop on TiLiMall</a>.</p>'}
 })();
 </script>
 </body>
