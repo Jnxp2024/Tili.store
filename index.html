@@ -23,18 +23,18 @@
 <style>
 /* Layout: marketplace shell — black header + category bar, routed pages (home, listing w/ filter rail, product, bag, checkout, account), black footer. Monochrome with one gold accent. */
 :root{
-  --bg:#FFFFFF; --bg2:#F5F5F4; --card:#FFFFFF; --ink:#0A0A0A; --ink2:#525252; --ink3:#8A8A8A; --line:#E7E5E4;
+  --bg:#FFFFFF; --bg2:#F5F5F4; --card:#FFFFFF; --ink:#0A0A0A; --ink2:#525252; --ink3:#6B6B6B; --line:#E7E5E4;
   --btn:#0A0A0A; --btn-ink:#FFFFFF; --accent:#B8913F; --ok:#15803D; --err:#B91C1C; --hdr:#0A0A0A; --hdr-ink:#FFFFFF; --hdr2:#1C1C1C;
   --f:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:14px; --shadow:0 1px 2px rgba(0,0,0,.05),0 10px 28px -14px rgba(0,0,0,.22);
   --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#000000; --bg2:#0E0E0E; --card:#121212; --ink:#FAFAFA; --ink2:#B5B5B5; --ink3:#7A7A7A; --line:#262626;
+  --bg:#000000; --bg2:#0E0E0E; --card:#121212; --ink:#FAFAFA; --ink2:#B5B5B5; --ink3:#929292; --line:#262626;
   --btn:#FAFAFA; --btn-ink:#0A0A0A; --accent:#D8B66A; --ok:#4ADE80; --err:#F87171; --hdr:#000000; --hdr-ink:#FAFAFA; --hdr2:#141414;
   --shadow:0 1px 2px rgba(0,0,0,.6),0 10px 28px -14px rgba(0,0,0,.9); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#000000; --bg2:#0E0E0E; --card:#121212; --ink:#FAFAFA; --ink2:#B5B5B5; --ink3:#7A7A7A; --line:#262626;
+  --bg:#000000; --bg2:#0E0E0E; --card:#121212; --ink:#FAFAFA; --ink2:#B5B5B5; --ink3:#929292; --line:#262626;
   --btn:#FAFAFA; --btn-ink:#0A0A0A; --accent:#D8B66A; --ok:#4ADE80; --err:#F87171; --hdr:#000000; --hdr-ink:#FAFAFA; --hdr2:#141414;
   --shadow:0 1px 2px rgba(0,0,0,.6),0 10px 28px -14px rgba(0,0,0,.9); color-scheme:dark}
 
@@ -179,8 +179,8 @@ html{-webkit-tap-highlight-color:transparent}
 .card:hover .ph .pimg{transform:scale(1.05)}
 .card .tag{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;background:#0A0A0A;color:#fff}
 .card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
-.card .br{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
-.card .t{font-size:14.5px;font-weight:600;line-height:1.3}
+.card .br{display:block;padding:7px 0 6px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.card .t{display:block;padding:4px 0;font-size:14.5px;font-weight:600;line-height:1.3}
 .card .t:hover{text-decoration:underline}
 .card .wt{font-size:12.5px;color:var(--ink2)}
 .card .act{margin-top:auto;padding-top:6px}
@@ -213,7 +213,7 @@ html{-webkit-tap-highlight-color:transparent}
 .side{display:grid;gap:14px}
 .tile{position:relative;overflow:hidden;border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;min-height:163px;color:#fff;isolation:isolate}
 .tile:hover{transform:translateY(-3px)}
-.tile h3{font-size:22px}
+.tile h2{font-size:22px;margin:0}
 .tile p{margin:4px 0 0;font-size:13px;opacity:.85;max-width:16ch}
 .tile .go{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;z-index:2}
 .tile img{position:absolute;right:6%;top:12%;height:76%;width:auto;z-index:-1;border-radius:16px;background:#fff;padding:10px;box-shadow:0 20px 40px -14px rgba(0,0,0,.6);rotate:8deg;transition:rotate .7s var(--ease),scale .7s var(--ease)}
@@ -508,7 +508,7 @@ body.bare .hdr,body.bare footer{display:none}
 footer{background:var(--hdr);color:var(--hdr-ink);margin-top:20px}
 .backtop{display:block;width:100%;padding:14px;background:var(--hdr2);color:var(--hdr-ink);font-size:13.5px;font-weight:500}
 .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding-block:40px 28px}
-footer h4{margin:0 0 12px;font-size:14px}
+footer h2{margin:0 0 12px;font-size:14px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px}
 footer ul a{opacity:.75}
 footer ul a:hover{opacity:1;text-decoration:underline}
@@ -640,9 +640,9 @@ body.inadm .annc,body.bare .annc{display:none}
   <button class="backtop" type="button" id="backTop">Back to top</button>
   <div class="wrap fgrid">
     <div><a class="logo" href="#"><b>tili<i>.</i></b><span>mall</span></a><p>The official store of Tili Star Trading L.L.C. Over 100 products from our own brands, delivered across the UAE within one day.</p></div>
-    <div><h4>Shop</h4><ul id="footCats"></ul></div>
-    <div><h4>Help</h4><ul><li><a href="#delivery">Delivery &amp; payment</a></li><li><a id="footWa" target="_blank" rel="noopener">Order on WhatsApp</a></li><li><a href="#cart">My bag</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="#about">About Tili</a></li><li><a href="#shop">All products</a></li></ul></div>
+    <div><h2>Shop</h2><ul id="footCats"></ul></div>
+    <div><h2>Help</h2><ul><li><a href="#delivery">Delivery &amp; payment</a></li><li><a id="footWa" target="_blank" rel="noopener">Order on WhatsApp</a></li><li><a href="#cart">My bag</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="#about">About Tili</a></li><li><a href="#shop">All products</a></li></ul></div>
   </div>
   <div class="wrap legal"><span>© 2026 Tili Star Trading L.L.C · Dubai, UAE</span><span>tilimall.com</span></div>
 </footer>
@@ -710,10 +710,12 @@ const WAICO=`<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
 const soonNote=`<div class="soon">${WAICO}<span><b>Online checkout is coming soon.</b> For now, send your order on WhatsApp and we will confirm it with you.</span></div>`;
 const truckBig=I.truck.replace(/15/g,"26");
 const money=n=>`<span class="price"><small>AED</small>${aed(n)}</span>`;
-const art=p=>p.img?`<img class="pimg" src="${p.img}" alt="${esc(p.brand+" "+p.name)}" decoding="async">`:`<div class="noimg"><span>${esc(p.brand)}</span><b>${esc(p.name)}</b><i>${esc(p.size||"")}</i></div>`;
+// Cards use a 360px thumbnail (img/t/…); the product page uses the full picture.
+const thumb=u=>/^\/?img\/[^/]+\.webp$/.test(u)?u.replace(/img\//,"img/t/"):"";
+const art=(p,small,lazy)=>p.img?`<img class="pimg" src="${small&&thumb(p.img)||p.img}" alt="${esc(p.brand+" "+p.name)}" width="640" height="640" decoding="async"${lazy?' loading="lazy"':""}${small&&thumb(p.img)?` onerror="this.onerror=null;this.src='${p.img}'"`:""}>`:`<div class="noimg"><span>${esc(p.brand)}</span><b>${esc(p.name)}</b><i>${esc(p.size||"")}</i></div>`;
 const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})};
 const act=id=>P(id)?.off&&!bag[id]?`<button class="add" type="button" disabled style="opacity:.45;cursor:not-allowed">Out of stock</button>`:bag[id]?`<div class="step"><button type="button" data-dec="${id}" aria-label="Remove one">−</button><span>${bag[id]}</span><button type="button" data-inc="${id}" aria-label="Add one">+</button></div>`:`<button class="add" type="button" data-inc="${id}">Add to bag</button>`;
-const card=(p,i=0)=>`<article class="card" style="${i<0?"animation:none":"--i:"+Math.min(i,10)}"><a class="ph" href="#p-${p.id}" aria-label="${esc(p.name)}">${BEST.includes(p.id)?`<span class="tag">Bestseller</span>`:""}${art(p)}</a>
+const card=(p,i=0)=>`<article class="card" style="${i<0?"animation:none":"--i:"+Math.min(i,10)}"><a class="ph" href="#p-${p.id}" aria-label="${esc(p.name)}">${BEST.includes(p.id)?`<span class="tag">Bestseller</span>`:""}${art(p,1,i>3||i<0)}</a>
   <div class="body"><a class="br" href="#b-${p.bs}">${esc(p.brand)}</a><a class="t" href="#p-${p.id}">${esc(p.name)}</a><span class="wt">${esc(p.size||"")}</span>
   ${money(p.price)}<span class="eta">${I.truck}<span>Get it <b>tomorrow</b></span></span><div class="act" data-act="${p.id}">${act(p.id)}</div></div></article>`;
 const rail=(title,list,href)=>list.length?`<section class="sec"><div class="sec-h"><h2>${esc(title)}</h2>${href?`<a href="${href}">See all →</a>`:""}</div><div class="rail${list.length<=4?" few":""}">${list.map(card).join("")}</div></section>`:"";
@@ -793,8 +795,8 @@ function Home(){
       <div class="acts"><a class="btn gold" href="#c-dubai-chocolate">Shop Dubai Chocolate</a><a class="btn wa" href="${waHello()}" target="_blank" rel="noopener">${WAICO}Order on WhatsApp</a></div>
     </div>
     <div class="side">
-      <a class="tile t-a" href="#b-${slug("Alien's Sour")}">${P("6971635580899")?.img?`<img src="${P("6971635580899").img}" alt="">`:""}<span class="go">→</span><h3>Alien's Sour</h3><p>Gummies, gels and lollipops</p></a>
-      <a class="tile t-b" href="#c-chips-snacks">${P("757528050573")?.img?`<img src="${P("757528050573").img}" alt="">`:""}<span class="go">→</span><h3>Chips &amp; Snacks</h3><p>Takis, Flaminco and more</p></a>
+      <a class="tile t-a" href="#b-${slug("Alien's Sour")}">${P("6971635580899")?.img?`<img src="${P("6971635580899").img}" alt="">`:""}<span class="go">→</span><h2>Alien's Sour</h2><p>Gummies, gels and lollipops</p></a>
+      <a class="tile t-b" href="#c-chips-snacks">${P("757528050573")?.img?`<img src="${P("757528050573").img}" alt="">`:""}<span class="go">→</span><h2>Chips &amp; Snacks</h2><p>Takis, Flaminco and more</p></a>
     </div>
   </div>
   ${trustStrip}
@@ -912,7 +914,7 @@ function renderCart(){
   const recs=live().filter(p=>p.img&&!bag[p.id]).sort((a,b)=>BEST.includes(b.id)-BEST.includes(a.id)).slice(0,10);
   if(!n){el.innerHTML=`${crumbs([["Bag"]])}<div class="empty" style="padding:60px 10px"><h1 class="ptitle" style="color:var(--ink)">Your bag is empty</h1><p>Start with a Dubai Chocolate bar. Everyone does.</p><a class="btn" href="#c-dubai-chocolate">Shop Dubai Chocolate</a></div>${rail("Bestsellers",BEST.map(P).filter(p=>p&&!p.off))}`;return}
   el.innerHTML=`${crumbs([["Bag"]])}<h1 class="ptitle" style="margin-bottom:18px">Your bag <span class="muted" style="font-weight:500">(${n})</span></h1>
-  <div class="cart"><div class="cart-list">${Object.entries(bag).map(([id,q])=>{const p=P(id);return`<div class="li"><a class="th" href="#p-${id}">${art(p)}</a>
+  <div class="cart"><div class="cart-list">${Object.entries(bag).map(([id,q])=>{const p=P(id);return`<div class="li"><a class="th" href="#p-${id}">${art(p,1)}</a>
     <div style="min-width:0"><a class="nm" href="#p-${id}">${esc(p.name)}</a><div class="small muted">${esc(p.brand)}${p.size?" · "+esc(p.size):""} · AED ${aed(p.price)} each</div>
     <div class="eta" style="margin-top:4px">${I.truck}<span>Get it <b>tomorrow</b></span></div>
     <div class="ctl"><div class="step"><button type="button" data-dec="${id}" aria-label="Remove one">−</button><span>${q}</span><button type="button" data-inc="${id}" aria-label="Add one">+</button></div><button class="rm" type="button" data-rm="${id}">Remove</button></div></div>
@@ -964,7 +966,7 @@ function Checkout(){
       LS.set("ts_last",order);bag={};LS.set("ts_bag2",bag);$("bagN").textContent=0;go("done")}}};
 }
 function mountCheckoutSummary(){if(!$("coItems"))return;
-  $("coItems").innerHTML=Object.entries(bag).map(([id,q])=>{const p=P(id);return`<div class="li mini"><a class="th" href="#p-${id}">${art(p)}</a><div style="min-width:0"><div style="font-weight:600;font-size:14px">${esc(p.name)}</div><div class="small muted">${q} × AED ${aed(p.price)}</div></div><b class="small">AED ${aed(p.price*q)}</b></div>`}).join("");
+  $("coItems").innerHTML=Object.entries(bag).map(([id,q])=>{const p=P(id);return`<div class="li mini"><a class="th" href="#p-${id}">${art(p,1)}</a><div style="min-width:0"><div style="font-weight:600;font-size:14px">${esc(p.name)}</div><div class="small muted">${q} × AED ${aed(p.price)}</div></div><b class="small">AED ${aed(p.price*q)}</b></div>`}).join("");
   $("coTotals").innerHTML=totals();const t="AED "+aed(sub()+fee());if($("cobT"))$("cobT").textContent=t;const pb=$("placeBtn");if(pb&&!pb.classList.contains("loading"))pb.textContent="Place order · "+t}
 function Done(){const o=LS.get("ts_last",null);return{title:"Order placed",html:`<div class="wrap page"><div class="done">
   <div class="tick"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
