@@ -70,17 +70,19 @@ html{-webkit-tap-highlight-color:transparent}
 
 /* header */
 .hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--hdr);color:var(--hdr-ink)}
-.hdr-row{display:flex;align-items:center;gap:14px;padding-block:12px}
-.logo{display:flex;align-items:baseline;gap:6px;flex:none}
+.hdr-row{display:flex;align-items:center;gap:12px;padding-block:12px}
+.logo{display:flex;align-items:baseline;gap:6px;flex:none;margin-right:6px}
 .logo b{font-size:26px;font-weight:800;letter-spacing:-.04em}
 .logo b i{color:var(--accent);font-style:normal}
 .logo span{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-.deliver{display:flex;flex-direction:column;line-height:1.15;padding:4px 8px;border-radius:8px;flex:none}
+.deliver{display:flex;align-items:center;gap:8px;height:46px;padding:0 14px 0 12px;border-radius:999px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);cursor:pointer}
+.deliver .two{display:flex;flex-direction:column;line-height:1.15}
+.deliver svg{flex:none;color:var(--accent)}
 .deliver:hover{background:var(--hdr2)}
 .deliver small{font-size:11px;opacity:.65}
 .deliver select{appearance:none;background:transparent;border:0;color:inherit;font:600 13.5px var(--f);padding:0;cursor:pointer}
 .deliver select option{color:#000}
-.search{flex:1;min-width:0;position:relative;max-width:760px;margin-right:auto}
+.search{flex:1;min-width:0;position:relative}
 .search form{display:flex;align-items:center;height:46px;border-radius:999px;background:#fff;border:1.5px solid transparent;padding:0 5px 0 16px;gap:8px;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
 .search form:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(216,182,106,.22)}
 .search .sico{color:#78716C;flex:none;display:grid;place-items:center}
@@ -99,13 +101,19 @@ html{-webkit-tap-highlight-color:transparent}
 .sugg img,.sugg .ni{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:8px;flex:none}
 .sugg .ni{border:1px dashed #D6D3D1}
 .sugg .all{justify-content:center;font-weight:600;border-top:1px solid var(--line)}
-.hbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;border-radius:10px;flex:none;white-space:nowrap}
+.hbtn{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;min-width:46px;padding:0 14px;border-radius:999px;flex:none;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:background .2s var(--ease)}
+#themeBtn{padding:0}
+.hbtn.wa svg{color:#25D366}
+.hdr .two{gap:1px}
+.deliver select{max-width:128px}
 .hbtn:hover{background:var(--hdr2)}
 .hbtn .two{display:flex;flex-direction:column;line-height:1.2;min-width:0;text-align:left}
 .hbtn small{font-size:11px;opacity:.65;max-width:120px;overflow:hidden;text-overflow:ellipsis}
 .hbtn b{font-size:13.5px;font-weight:600}
-.bag{position:relative}
-.bag .n{position:absolute;top:2px;left:22px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:#0A0A0A;font:700 11px/18px var(--f);text-align:center}
+.bag{background:var(--accent);color:#0A0A0A;box-shadow:none;padding:0 16px 0 13px}
+.bag:hover{background:var(--accent);filter:brightness(1.07)}
+.bag .n{order:3;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#0A0A0A;color:#fff;font:700 12px/22px var(--f);text-align:center}
+.bag b{font-size:14.5px}
 .bag .n.bump{animation:pop .5s var(--ease)}
 .cats{background:var(--hdr2);color:var(--hdr-ink)}
 .cats .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px}
@@ -115,8 +123,8 @@ html{-webkit-tap-highlight-color:transparent}
 .cats .pill{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;font-size:13px;white-space:nowrap;padding:7px 4px}
 @media (max-width:1240px){.cats .pill{display:none}}
 @media (max-width:1100px){.deliver{display:none}.hdr-row{gap:10px}}
-@media (max-width:900px){.hdr-row{flex-wrap:wrap;row-gap:10px}.search{order:5;flex-basis:100%}.logo{margin-right:auto}.hbtn .two{display:none}.hbtn{padding:4px 8px}}
-@media (max-width:420px){.logo b{font-size:23px}.logo span{display:none}.hdr-row{gap:4px}}
+@media (max-width:900px){.hdr-row{flex-wrap:wrap;row-gap:10px}.search{order:5;flex-basis:100%}.logo{margin-right:auto}.hbtn .two{display:none}.hbtn{height:42px;min-width:42px;padding:0 10px}.hbtn.wa{padding:0}.bag{padding:0 11px 0 10px;gap:6px}}
+@media (max-width:420px){.logo b{font-size:23px}.logo span{display:none}.hdr-row{gap:6px}}
 
 /* buttons, inputs */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:12px;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:15px;white-space:nowrap}
@@ -623,7 +631,7 @@ body.inadm .annc,body.bare .annc{display:none}
 <header class="hdr">
   <div class="wrap hdr-row">
     <a class="logo" href="#" aria-label="TiLiMall home"><b>tili<i>.</i></b><span>mall</span></a>
-    <label class="deliver" for="emirate"><small>Deliver to</small><select id="emirate" aria-label="Deliver to emirate"><option>Dubai</option><option>Sharjah</option><option>Ajman</option><option>Abu Dhabi</option><option>Umm Al Quwain</option><option>Ras Al Khaimah</option><option>Fujairah</option></select></label>
+    <label class="deliver" for="emirate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.900-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="two"><small>Deliver to</small><select id="emirate" aria-label="Deliver to emirate"><option>Dubai</option><option>Sharjah</option><option>Ajman</option><option>Abu Dhabi</option><option>Umm Al Quwain</option><option>Ras Al Khaimah</option><option>Fujairah</option></select></span></label>
     <div class="search" id="searchBox">
       <form id="searchForm" role="search"><span class="sico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="q" type="search" enterkeyhint="search" placeholder="Search chocolate, candy, snacks…" aria-label="Search products" autocomplete="off"><button type="button" class="sclr" id="qClr" aria-label="Clear search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="submit" class="sgo">Search</button></form>
       <div class="sugg" id="sugg" hidden></div>
